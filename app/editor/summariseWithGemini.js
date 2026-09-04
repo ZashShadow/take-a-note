@@ -1,8 +1,9 @@
 'use server';
 
 export async function summarizeWithGemini(noteContent) {
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   const res = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: 'POST',
       headers: {
